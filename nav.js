@@ -41,6 +41,7 @@ const NAV = [
   { title: "Lesson 36: Bright, not dark — describing design with adjectives", href: "lessons/lesson-36.html" },
   { title: "Lesson 37: I like simple designs — saying what you like with 好き", href: "lessons/lesson-37.html" },
   { title: "Lesson 38: Very bright, a little small — degree words とても・少し・ちょっと・あまり", href: "lessons/lesson-38.html" },
+  { title: "Lesson 39: Nice balance, isn't it? — softening comments with 〜ですね・〜ですよね・〜ですかね", href: "lessons/lesson-39.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
