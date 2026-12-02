@@ -43,6 +43,7 @@ const NAV = [
   { title: "Lesson 38: Very bright, a little small — degree words とても・少し・ちょっと・あまり", href: "lessons/lesson-38.html" },
   { title: "Lesson 39: Nice balance, isn't it? — softening comments with 〜ですね・〜ですよね・〜ですかね", href: "lessons/lesson-39.html" },
   { title: "Lesson 40: Bright and clean — linking adjectives with 〜くて・〜で and “but” with 〜けど", href: "lessons/lesson-40.html" },
+  { title: "Lesson 41: It was really good — past-tense adjectives with 〜かったです・〜でした", href: "lessons/lesson-41.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
