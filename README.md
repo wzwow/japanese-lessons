@@ -16,7 +16,7 @@ Lessons from 4 onward follow `plan.html` and are built from `lessons/_template.h
 
 1. Copy `lessons/_template.html` (or the latest lesson, e.g. `lesson-4.html`) to `lessons/lesson-N.html`.
 2. Fill in the data block. Where each part comes from in `plan.html`:
-   - `META`: stage, week, lesson number and `total` (42 in Stage 1). Week *n* covers lessons 7n−6 to 7n. Set `review:true` on lessons 7, 14, 21, … ("How the plan works"). A review page shows only the warm-up and quiz.
+   - `META`: stage, week, lesson number and `total` (42 in Stage 1). Week *n* covers lessons 7n−6 to 7n. Set `review:true` on lessons 7, 14, 21, … ("How the plan works"). A review page shows only the warm-up and quiz (plus speak-back if `S` is non-empty). An optional `const CHECKPOINT = "…"` string (HTML allowed) adds a note card under the progress bar (used on stage-checkpoint lessons such as 42).
    - `P` (4–5 new phrases): the week's **Target phrases** table in that stage's week card. Add a usage note to each.
    - `G` (one grammar point: pattern, explanation, 2–3 examples, common mistake): the week's **Grammar** list, one bullet per lesson.
    - `V` (5–6 extra vocab, right sidebar): the week's **Vocab themes**.

@@ -142,7 +142,7 @@ function answer(k,j,b){if(qDone[k])return;const ok=j===Q[k].answer;b.classList.a
 function tile(k,j,b){if(qDone[k])return;b.disabled=true;$("qa"+k).textContent+=shuffled[k][j]}
 function resetOrder(k){if(qDone[k])return;$("qa"+k).textContent="";$("qt"+k).querySelectorAll("button").forEach(b=>b.disabled=false)}
 function checkOrder(k){if(qDone[k])return;const ok=norm($("qa"+k).textContent)===norm(Q[k].answer);qMark(k,ok);if(Q[k].say)play("q"+k,Q[k].say)}
-function speakback(){if(!S.length)return"";return `<h2 class="sh">⑥ Speak-back practice</h2><p class="shd">Read the English, answer out loud with 🎤, then reveal the target answer.</p><div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.prompt}</div>
+function speakback(){if(!S.length)return"";return `<h2 class="sh">${META.review?"③":"⑥"} Speak-back practice</h2><p class="shd">Read the English, answer out loud with 🎤, then reveal the target answer.</p><div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.prompt}</div>
 <button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 Answer</button><button class="alt sm" onclick="sbShow(${k})">Show answer</button>
 <div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
 function sbShow(k){$("sa"+k).classList.remove("hid")}
@@ -153,7 +153,7 @@ function markDone(){const d=store("jl-done")||[];if(!d.includes(LESSON))d.push(L
 function vocab(){if(!V.length){$("vocab").remove();return}
  $("vocab").innerHTML='<h2>Extra vocabulary</h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][3]||V[${k}][0])"><b>${v[0]}</b> <span class="r">${v[1]}</span><small>${v[2]}</small></div>`).join("")}
 document.title=TITLE;
-$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>`+progress()+warm()+(META.review?quiz():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
+$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>`+progress()+(typeof CHECKPOINT!=="undefined"&&CHECKPOINT?`<div class="card"><p class="note" style="margin:0">${CHECKPOINT}</p></div>`:"")+warm()+(META.review?quiz()+speakback():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
 vocab();showBest();
 </script>
 <script src="../nav.js"></script>
