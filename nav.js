@@ -47,6 +47,8 @@ const NAV = [
   { title: "Lesson 42: Week 6 review + Stage 1 checkpoint", href: "lessons/lesson-42.html" },
   { title: "Lesson 43: The file is on the desktop — where things and people are with あります・います", href: "lessons/lesson-43.html" },
   { title: "Lesson 44: There's white space under the logo — location words 上・下・中・隣・前・後ろ", href: "lessons/lesson-44.html" },
+  { title: "Lesson 45: Is there a café nearby? — what's there and who's there with 何が・誰が", href: "lessons/lesson-45.html" },
+  { title: "Lesson 46: How many people are coming? — counting with 何人・いくつ", href: "lessons/lesson-46.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
