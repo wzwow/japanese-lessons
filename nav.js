@@ -49,6 +49,8 @@ const NAV = [
   { title: "Lesson 44: There's white space under the logo — location words 上・下・中・隣・前・後ろ", href: "lessons/lesson-44.html" },
   { title: "Lesson 45: Is there a café nearby? — what's there and who's there with 何が・誰が", href: "lessons/lesson-45.html" },
   { title: "Lesson 46: How many people are coming? — counting with 何人・いくつ", href: "lessons/lesson-46.html" },
+  { title: "Lesson 47: The logo is in the top left — describing a layout", href: "lessons/lesson-47.html" },
+  { title: "Lesson 48: Which floor is it on? — finding your way in a building", href: "lessons/lesson-48.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
