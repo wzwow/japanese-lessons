@@ -51,6 +51,7 @@ const NAV = [
   { title: "Lesson 46: How many people are coming? — counting with 何人・いくつ", href: "lessons/lesson-46.html" },
   { title: "Lesson 47: The logo is in the top left — describing a layout", href: "lessons/lesson-47.html" },
   { title: "Lesson 48: Which floor is it on? — finding your way in a building", href: "lessons/lesson-48.html" },
+  { title: "Lesson 49: Week 7 review — where things are", href: "lessons/lesson-49.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
