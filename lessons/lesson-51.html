@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 51: Could you please send the materials? — softer requests with 〜てくださいませんか</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
+h1{font-size:26px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}h2.sh{font-size:20px;margin:30px 0 4px}p.shd{color:#666;margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
+.jp{font-size:28px;font-weight:600}.ro{color:#b5452b;font-style:italic;margin:4px 0}.en{font-size:17px;margin-bottom:12px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.part{background:#f1ede4;border-radius:10px;padding:8px 10px;text-align:center;cursor:pointer}
+.part b{display:block;font-size:18px}.part small{color:#666}
+.note{font-size:14px;color:#555;border-left:3px solid #e0c9a6;padding-left:10px;margin:10px 0}
+button{border:0;border-radius:999px;padding:10px 16px;margin:6px 6px 0 0;font-size:15px;cursor:pointer;background:#222;color:#fff}
+button.alt{background:#e9e4da;color:#222}button.sm{padding:6px 12px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+.res{margin-top:10px;font-size:15px;min-height:20px}.ok{color:#2a7a3a}.bad{color:#b5452b}
+/* progress */
+.pips{display:flex;gap:6px;margin-bottom:10px}.pips i{flex:1;font-style:normal;text-align:center;font-size:12px;padding:5px 0;border-radius:999px;background:#f1ede4;color:#777}
+.pips i.on{background:#222;color:#fff}.pips i.done{background:#e0c9a6;color:#222}
+.bar{height:10px;background:#f1ede4;border-radius:999px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:#b5452b;border-radius:999px}
+.muted{color:#777;font-size:13px}
+/* warm-up */
+.wu{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.wu:last-child{border-bottom:0}
+.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}
+.rate button{background:#f1ede4;color:#222;padding:6px 10px;font-size:18px}.rate button.sel{background:#e0c9a6;outline:2px solid #b5452b}
+/* grammar */
+.pat{background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:600;text-align:center;margin-bottom:12px}
+.ex{background:#f1ede4;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}.ex b{font-size:19px}.ex .ro{margin:2px 0}
+.mis{font-size:14px;background:#fbeee9;border-radius:10px;padding:10px 12px;margin-top:12px}
+/* dialogue */
+.dl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.dl:last-child{border-bottom:0}
+.who{flex:0 0 58px;font-size:12px;font-weight:700;text-transform:uppercase;color:#777;padding-top:6px}.dl.you .who{color:#b5452b}
+.dl .tx{flex:1}.dl .tx b{font-size:19px}.dl .ro,.dl .den{font-size:14px}.dl .den{color:#555}
+.dl.playing{background:#fbf6ec;border-radius:10px}
+body.noro .dl .ro{display:none}body.noen .dl .den{display:none}
+.hid{display:none}.dl .yp{color:#777;font-style:italic}
+/* quiz */
+.qq{padding:12px 0;border-bottom:1px solid #eee}.qq:last-child{border-bottom:0}.qq .qp{font-size:17px;margin-bottom:6px}
+.ch button{background:#f1ede4;color:#222}.ch button.right{background:#2a7a3a;color:#fff}.ch button.wrong{background:#b5452b;color:#fff}
+.tiles button{background:#f1ede4;color:#222;font-size:18px}.ans{min-height:34px;font-size:20px;border-bottom:2px dashed #e0c9a6;margin:8px 0;padding:4px 0}
+.score{font-size:18px;font-weight:600;margin-top:10px}
+/* vocab */
+.vocab h2{font-size:17px;margin:0 0 10px}.vi{background:#f1ede4;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.vi:active{background:#e0c9a6}.vi b{font-size:19px}.vi .r{color:#b5452b;font-style:italic;font-size:13px}.vi small{display:block;color:#666;font-size:13px}
+@media(min-width:1200px){body{padding-right:260px!important;max-width:1280px!important}.vocab{position:fixed;top:24px;right:20px;width:220px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;margin:0}}
+.fin{text-align:center}.fin a{color:#b5452b;font-weight:600}
+</style></head><body>
+<div id="page"></div>
+<aside class="card vocab" id="vocab"></aside>
+<script>
+/*DATA*/
+// ===== LESSON DATA (see lessons/_template.html and README.md) =====
+const LESSON = "lesson-51";
+const TITLE = "Lesson 51: Could you please send the materials? — softer requests with 〜てくださいませんか";
+const SUB = "Week 8 “Te-form &amp; polite requests”: turn 〜てください into the softer 〜てくださいませんか to ask a client for materials, a check, feedback, a little more time or a re-upload.";
+const META = {stage:2, week:8, lesson:51, total:126, review:false, prev:"lesson-50.html", prevTitle:"Lesson 50: Please say that once more — the て-form and 〜てください", next:null, nextTitle:"Lesson 52"};
+const WARM = [
+  {ref:"lesson-50:p0", jp:"もう一度言ってください。", ro:"Mō ichido itte kudasai.", en:"Please say that once more."},
+  {ref:"lesson-48:p2", jp:"エレベーターはあちらです。", ro:"Erebētā wa achira desu.", en:"The lift is over there."},
+  {ref:"lesson-44:p0", jp:"資料は机の上にあります。", ro:"Shiryō wa tsukue no ue ni arimasu.", en:"The materials are on the desk."},
+  {ref:"lesson-33:p3", jp:"来週、もう一度会いませんか。", ro:"Raishū, mō ichido aimasen ka.", en:"Shall we meet again next week?"},
+];
+const P = [
+  {jp:"資料を送ってくださいませんか。", ro:"Shiryō o okutte kudasaimasen ka.", en:"Could you please send the materials?", say:"しりょうをおくってくださいませんか。",
+   parts:[["資料","shiryō","materials, documents","しりょう"],["を","o","(object)"],["送って","okutte","send (て-form of 送る)","おくって"],["くださいませんか","kudasaimasen ka","could you please …?"]],
+   note:"Same て-form as yesterday, but ending in くださいませんか instead of ください. Literally “won't you do me the favour of sending…?”, which sounds softer and more polite. A safe choice for clients and people you don't know well."},
+  {jp:"このデザインを確認してくださいませんか。", ro:"Kono dezain o kakunin shite kudasaimasen ka.", en:"Could you please check this design?", say:"このでざいんをかくにんしてくださいませんか。",
+   parts:[["この","kono","this"],["デザイン","dezain","design","でざいん"],["を","o","(object)"],["確認して","kakunin shite","check, confirm (て-form of 確認する)","かくにんして"],["くださいませんか","kudasaimasen ka","could you please …?"]],
+   note:"確認する (to check/confirm) is a noun + する verb, and する → して. Very common when you send a draft: swap in ロゴ, 色, 文字 or any other noun."},
+  {jp:"ご意見を教えてくださいませんか。", ro:"Go-iken o oshiete kudasaimasen ka.", en:"Could you please tell me your thoughts?", say:"ごいけんをおしえてくださいませんか。",
+   parts:[["ご意見","go-iken","(your) opinion, feedback","ごいけん"],["を","o","(object)"],["教えて","oshiete","tell, let me know (て-form of 教える)","おしえて"],["くださいませんか","kudasaimasen ka","could you please …?"]],
+   note:"教える usually means “teach”, but with information it means “tell me / let me know”. It is a る-verb, so 教える → 教えて. The ご in ご意見 politely marks it as the other person's opinion."},
+  {jp:"すみませんが、もう少し待ってくださいませんか。", ro:"Sumimasen ga, mō sukoshi matte kudasaimasen ka.", en:"I'm sorry, but could you wait a little longer?", say:"すみませんが、もうすこしまってくださいませんか。",
+   parts:[["すみませんが","sumimasen ga","I'm sorry, but…"],["もう少し","mō sukoshi","a little more","もうすこし"],["待って","matte","wait (て-form of 待つ)","まって"],["くださいませんか","kudasaimasen ka","could you please …?"]],
+   note:"すみませんが、 is a “cushion” that softens a request before you make it. Handy when you need a bit more time on a deadline."},
+  {jp:"ファイルをもう一度アップロードしてくださいませんか。", ro:"Fairu o mō ichido appurōdo shite kudasaimasen ka.", en:"Could you please upload the file again?", say:"ふぁいるをもういちどあっぷろーどしてくださいませんか。",
+   parts:[["ファイル","fairu","file","ふぁいる"],["を","o","(object)"],["もう一度","mō ichido","once more, again","もういちど"],["アップロードして","appurōdo shite","upload (て-form of アップロードする)","あっぷろーどして"],["くださいませんか","kudasaimasen ka","could you please …?"]],
+   note:"Many loanwords become verbs with する: アップロードする, ダウンロードする, チェックする. So the て-form is always 〜して."},
+];
+const V = [
+  ["添付","tenpu","attachment, attaching","てんぷ"],
+  ["容量","yōryō","file size, capacity","ようりょう"],
+  ["圧縮","asshuku","compression (zip)","あっしゅく"],
+  ["下書き","shitagaki","draft","したがき"],
+  ["原稿","genkō","copy text, manuscript","げんこう"],
+  ["パスワード","pasuwādo","password","ぱすわーど"],
+];
+const G = {pattern:"[verb て-form] + くださいませんか  (could you please …?)",
+  explain:"<b>〜てください</b> is a polite instruction, but it can sound a little direct to a client. Change <b>ください</b> to its negative question <b>くださいませんか</b> (“won't you please…?”) and the request becomes softer and more polite: <b>送ってください → 送ってくださいませんか</b>. The て-form rules don't change. For extra softness, add a cushion phrase in front: <b>すみませんが、</b> (I'm sorry, but…). Typical answers: <b>はい、いいですよ</b> (sure) or <b>はい、わかりました</b> (yes, understood). Later you'll meet an even more polite version, 〜ていただけませんか.",
+  examples:[["写真を見せてくださいませんか。","Shashin o misete kudasaimasen ka.","Could you please show me the photos?","しゃしんをみせてくださいませんか。"],["もう一度説明してくださいませんか。","Mō ichido setsumei shite kudasaimasen ka.","Could you please explain it once more?","もういちどせつめいしてくださいませんか。"],["明日、電話してくださいませんか。","Ashita, denwa shite kudasaimasen ka.","Could you please call me tomorrow?","あした、でんわしてくださいませんか。"]],
+  mistake:"✗ 資料を送りませんか → ✓ 資料を送ってくださいませんか. 〜ませんか on its own is an invitation (“shall we…? / won't you…?”, like 一緒に食べませんか); a request needs the て-form + くださいませんか. Also ✗ 送りてくださいませんか → ✓ 送ってくださいませんか."};
+const DTITLE = "The designer shares a draft online, and the client asks for a re-upload.";
+const D = [
+  ["you","田中さん、このデザインを確認してくださいませんか。","Tanaka-san, kono dezain o kakunin shite kudasaimasen ka.","Tanaka-san, could you please check this design?","たなかさん、このでざいんをかくにんしてくださいませんか。"],
+  ["Client","はい。あ、すみませんが、ファイルをもう一度アップロードしてくださいませんか。","Hai. A, sumimasen ga, fairu o mō ichido appurōdo shite kudasaimasen ka.","Sure. Oh, sorry, but could you upload the file again?","はい。あ、すみませんが、ふぁいるをもういちどあっぷろーどしてくださいませんか。"],
+  ["you","はい、わかりました。ちょっと待ってください。…どうですか。","Hai, wakarimashita. Chotto matte kudasai. … Dō desu ka.","Yes, of course. Just a moment… How is it now?","はい、わかりました。ちょっとまってください。どうですか。"],
+  ["Client","大丈夫です。いいデザインですね。","Daijōbu desu. Ii dezain desu ne.","It's fine now. It's a nice design.","だいじょうぶです。いいでざいんですね。"],
+  ["you","ありがとうございます。じゃあ、ご意見を教えてくださいませんか。","Arigatō gozaimasu. Jā, go-iken o oshiete kudasaimasen ka.","Thank you. Then could you please tell me your thoughts?","ありがとうございます。じゃあ、ごいけんをおしえてくださいませんか。"],
+  ["Client","はい、明日メールで送ります。","Hai, ashita mēru de okurimasu.","Sure, I'll send them by email tomorrow.","はい、あしためーるでおくります。"],
+];
+const Q = [
+  {type:"listen", prompt:"Listen. What does it mean?", say:"しりょうをおくってくださいませんか。", choices:["Could you please send the materials?","Shall we send the materials?","Please look at the materials.","The materials are on the desk."], answer:0},
+  {type:"choose", prompt:"Which request sounds softest to a client?", choices:["確認してくださいませんか。","確認してください。","確認しませんか。"], answer:0, explain:"〜てくださいませんか is the softer request. 〜てください is more direct, and 確認しませんか is an invitation (“shall we check?”).", say:"かくにんしてくださいませんか。"},
+  {type:"choose", prompt:"What is the て-form of 教える (tell, teach)?", choices:["教えて","教えって","教いて"], answer:0, explain:"教える is a る-verb: drop る and add て → 教えて.", say:"おしえて"},
+  {type:"particle", prompt:"Fill in the blank: ご意見 ___ 教えてくださいませんか。", choices:["を","で","に"], answer:0, explain:"を marks the object: the thing you want them to tell you.", say:"ごいけんをおしえてくださいませんか。"},
+  {type:"order", prompt:"Put the words in order: \"I'm sorry, but could you wait a little longer?\"", tiles:["すみませんが、","もう少し","待って","くださいませんか"], answer:"すみませんが、もう少し待ってくださいませんか", say:"すみませんが、もうすこしまってくださいませんか。"},
+];
+const S = [
+  {prompt:"Politely ask a client to send the materials.", jp:"資料を送ってくださいませんか。", ro:"Shiryō o okutte kudasaimasen ka.", say:"しりょうをおくってくださいませんか。"},
+  {prompt:"Ask them to check this design.", jp:"このデザインを確認してくださいませんか。", ro:"Kono dezain o kakunin shite kudasaimasen ka.", say:"このでざいんをかくにんしてくださいませんか。"},
+  {prompt:"Ask them to tell you their thoughts.", jp:"ご意見を教えてくださいませんか。", ro:"Go-iken o oshiete kudasaimasen ka.", say:"ごいけんをおしえてくださいませんか。"},
+];
+/*END DATA*/
+// ---------- engine (shared by every lesson; edit data above, not below) ----------
+const $=id=>document.getElementById(id);
+const A=f=>f.includes(":")?`audio/${f.split(":")[0]}/${f.split(":")[1]}.mp3`:`audio/${LESSON}/${f}.mp3`;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let cur,seq=0;
+function stopAll(){seq++;if(cur){cur.pause();cur=null}speechSynthesis.cancel();document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"))}
+function speak(t,r=.85,done){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=r;if(done)u.onend=done;speechSynthesis.speak(u)}
+function play(f,t,r=.9,done,keep){if(!keep)stopAll();if(cur){cur.pause()}speechSynthesis.cancel();
+ const a=new Audio(A(f));cur=a;let fb=false;const fall=()=>{if(!fb){fb=true;speak(t,r,done)}};
+ a.onended=()=>{if(!fb&&done)done()};a.onerror=fall;a.play().catch(fall)}
+const norm=s=>s.replace(/[？?、。！!\s.,A-Za-z〜ー]/g,"");
+function score(heard,target){const t=norm(target);let m=0;for(const c of norm(heard))if(t.includes(c))m++;return t.length?Math.round(100*Math.min(m,t.length)/t.length):0}
+function mic(target,el,after){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){el.textContent="Speech recognition isn't supported in this browser. Try Chrome.";return}
+ stopAll();const r=new R();r.lang="ja-JP";el.textContent="Listening...";
+ r.onresult=e=>{const h=e.results[0][0].transcript,s=score(h,target);
+  el.innerHTML=`I heard: <b>${h}</b><br>`+(s>=70?`<span class="ok">Nice, that's about ${s}% of it. 🎉</span>`:`<span class="bad">Close, about ${s}%. Try the slow version and go again.</span>`);if(after)after(s)};
+ r.onerror=e=>{el.textContent="Mic error: "+e.error};r.start()}
+const sayOf=(o)=>o.say||o.jp;
+// ---------- sections ----------
+function progress(){const done=store("jl-done")||[],pct=Math.round(100*META.lesson/META.total);
+ const label=META.review?`Stage ${META.stage} · Week ${META.week} review · Lesson ${META.lesson} of ${META.total}`:`Stage ${META.stage} · Week ${META.week} · Lesson ${META.lesson} of ${META.total}`;
+ return `<div class="card"><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<META.stage?"done":i===META.stage?"on":""}">Stage ${i}</i>`).join("")}</div>
+ <b>${label}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" id="donec">${done.length} lesson${done.length===1?"":"s"} marked complete${done.includes(LESSON)?" · this one is done ✅":""}</div></div>`}
+function warm(){if(!WARM.length)return"";const rates=store("jl-rate")||{};
+ return `<h2 class="sh">① Warm-up review</h2><p class="shd">Read the English and try to say it in Japanese, then tap <b>Show</b> to check and hear it. Rate how well you knew it.</p><div class="card">${WARM.map((w,k)=>`<div class="wu" id="wu${k}"><div><div class="q">${w.en}</div><div class="a"><b>${w.jp}</b><div class="ro">${w.ro}</div></div></div>
+ <div><button class="alt sm" onclick="wuShow(${k})">Show</button><span class="rate">${["😊","😐","😕"].map(e=>`<button class="${rates[w.ref||LESSON+":r"+k]===e?"sel":""}" onclick="wuRate(${k},'${e}',this)">${e}</button>`).join("")}</span></div></div>`).join("")}</div>`}
+function wuShow(k){const w=WARM[k];$("wu"+k).classList.add("open");play(w.ref||"r"+k,sayOf(w))}
+function wuRate(k,e,b){const r=store("jl-rate")||{};r[WARM[k].ref||LESSON+":r"+k]=e;store("jl-rate",r);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))}
+function phrases(){if(!P.length)return"";return `<h2 class="sh">② New phrases</h2><p class="shd">Tap a word to hear it. Press ▶ to hear the whole phrase, 🐢 for slow, then 🎤 and say it back.</p>`+P.map((p,i)=>`<div class="card"><div class="jp">${i+1}. ${p.jp}</div><div class="ro">${p.ro}</div><div class="en">${p.en}</div>
+<div class="parts">${p.parts.map((x,j)=>`<div class="part" onclick="play('p${i}_w${j}',P[${i}].parts[${j}][3]||P[${i}].parts[${j}][0])"><b>${x[0]}</b>${x[1]}<br><small>${x[2]}</small></div>`).join("")}</div>
+<div class="note">${p.note}</div>
+<button onclick="play('p${i}',sayOf(P[${i}]),.9)">▶ Play</button><button class="alt" onclick="play('p${i}_slow',sayOf(P[${i}]),.5)">🐢 Slow</button><button class="alt" onclick="mic(P[${i}].jp,$('r${i}'))">🎤 Say it back</button>
+<div class="res" id="r${i}"></div></div>`).join("")}
+function grammar(){if(!G)return"";return `<h2 class="sh">③ Grammar point</h2><div class="card"><div class="pat">${G.pattern}</div><p>${G.explain}</p>
+${G.examples.map((x,k)=>`<div class="ex" onclick="play('g${k}',G.examples[${k}][3]||G.examples[${k}][0])"><b>${x[0]}</b> 🔊<div class="ro">${x[1]}</div><div>${x[2]}</div></div>`).join("")}
+${G.mistake?`<div class="mis">⚠️ <b>Common mistake:</b> ${G.mistake}</div>`:""}</div>`}
+let youMode=false;
+function dialogue(){if(!D.length)return"";return `<h2 class="sh">④ Mini dialogue</h2><p class="shd">${DTITLE||""}</p><div class="card">
+<button onclick="playAll()">▶ Play all</button><button class="alt" onclick="stopAll()">■ Stop</button><button class="alt" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'Show romaji':'Hide romaji'">Hide romaji</button><button class="alt" id="ben" onclick="document.body.classList.toggle('noen');this.textContent=document.body.classList.contains('noen')?'Show English':'Hide English'">Hide English</button><button class="alt" id="bym" onclick="toggleYou()">🎤 You speak mode</button>
+<div style="margin-top:10px">${D.map((d,k)=>`<div class="dl ${d[0]==="you"?"you":""}" id="dl${k}"><div class="who">${d[0]==="you"?"You":d[0]}</div><div class="tx">
+<div class="show"><b>${d[1]}</b><div class="ro">${d[2]}</div></div>${d[0]==="you"?`<div class="yp hid">Your line: say it with 🎤 <button class="alt sm" onclick="mic(D[${k}][1],$('dr${k}'))">🎤</button> <button class="alt sm" onclick="revealLine(${k})">Show</button></div>`:""}
+<div class="den">${d[3]}</div><div class="res" id="dr${k}"></div></div><button class="alt sm" onclick="playLine(${k})">▶</button></div>`).join("")}</div></div>`}
+function playLine(k,done,keep){const d=D[k];$("dl"+k).classList.add("playing");play("d"+k,d[4]||d[1],.9,()=>{$("dl"+k).classList.remove("playing");done&&done()},keep)}
+function playAll(){stopAll();const my=seq;const step=k=>{if(k>=D.length||my!==seq)return;
+ if(youMode&&D[k][0]==="you"){$("dl"+k).classList.add("playing");setTimeout(()=>{if(my===seq){$("dl"+k).classList.remove("playing");step(k+1)}},3500);return}
+ playLine(k,()=>setTimeout(()=>{if(my===seq)step(k+1)},400),true)};step(0)}
+function toggleYou(){youMode=!youMode;$("bym").textContent=youMode?"Show all lines":"🎤 You speak mode";
+ D.forEach((d,k)=>{if(d[0]!=="you")return;const l=$("dl"+k);l.querySelector(".show").classList.toggle("hid",youMode);l.querySelector(".yp").classList.toggle("hid",!youMode)})}
+function revealLine(k){$("dl"+k).querySelector(".show").classList.remove("hid")}
+let qDone={},qRight=0;const shuffled={};
+function quiz(){if(!Q.length)return"";return `<h2 class="sh">${META.review?"②":"⑤"} Quick quiz</h2><p class="shd">Instant feedback. Your best score is saved on this device.</p><div class="card">${Q.map((q,k)=>{
+ let body="";if(q.type==="order"){shuffled[k]=[...q.tiles].sort(()=>Math.random()-.5);
+  body=`<div class="ans" id="qa${k}"></div><div class="tiles" id="qt${k}">${shuffled[k].map((t,j)=>`<button onclick="tile(${k},${j},this)">${t}</button>`).join("")}</div><button class="sm" onclick="checkOrder(${k})">Check</button><button class="alt sm" onclick="resetOrder(${k})">Reset</button>`}
+ else body=(q.type==="listen"?`<button class="sm" onclick="play('q${k}',Q[${k}].say)">▶ Listen</button><br>`:"")+`<div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}</button>`).join("")}</div>`;
+ return `<div class="qq"><div class="qp">${k+1}. ${q.prompt}</div>${body}<div class="res" id="qr${k}"></div></div>`}).join("")}
+ <div class="score" id="qscore">Score: 0 / ${Q.length}</div><div class="muted" id="qbest"></div></div>`}
+function qMark(k,ok){if(qDone[k])return;qDone[k]=1;if(ok)qRight++;$("qr"+k).innerHTML=ok?'<span class="ok">Correct! ✓</span>':`<span class="bad">Not quite. Answer: <b>${Q[k].type==="order"?Q[k].answer:Q[k].choices[Q[k].answer]}</b></span>`+(Q[k].explain?` · ${Q[k].explain}`:"");
+ const n=Object.keys(qDone).length;$("qscore").textContent=`Score: ${qRight} / ${Q.length}`+(n===Q.length?(qRight===Q.length?" 🎉 Perfect!":" · finished"):"");
+ if(n===Q.length){const b=store("jl-quiz")||{};b[LESSON]=Math.max(b[LESSON]||0,qRight);store("jl-quiz",b);showBest()}}
+function showBest(){const b=(store("jl-quiz")||{})[LESSON];if(b!=null&&$("qbest"))$("qbest").textContent=`Best saved score: ${b} / ${Q.length}`}
+function answer(k,j,b){if(qDone[k])return;const ok=j===Q[k].answer;b.classList.add(ok?"right":"wrong");if(!ok)b.parentNode.children[Q[k].answer].classList.add("right");if(Q[k].say&&Q[k].type!=="listen")play("q"+k,Q[k].say);qMark(k,ok)}
+function tile(k,j,b){if(qDone[k])return;b.disabled=true;$("qa"+k).textContent+=shuffled[k][j]}
+function resetOrder(k){if(qDone[k])return;$("qa"+k).textContent="";$("qt"+k).querySelectorAll("button").forEach(b=>b.disabled=false)}
+function checkOrder(k){if(qDone[k])return;const ok=norm($("qa"+k).textContent)===norm(Q[k].answer);qMark(k,ok);if(Q[k].say)play("q"+k,Q[k].say)}
+function speakback(){if(!S.length)return"";return `<h2 class="sh">${META.review?"③":"⑥"} Speak-back practice</h2><p class="shd">Read the English, answer out loud with 🎤, then reveal the target answer.</p><div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.prompt}</div>
+<button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 Answer</button><button class="alt sm" onclick="sbShow(${k})">Show answer</button>
+<div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
+function sbShow(k){$("sa"+k).classList.remove("hid")}
+function finish(){const done=(store("jl-done")||[]).includes(LESSON);return `<div class="card fin"><button id="bdone" onclick="markDone()">${done?"✅ Lesson complete":"Mark lesson complete"}</button>
+<p>${META.prev?`<a href="${META.prev}">← ${META.prevTitle||"Previous lesson"}</a>`:""}${META.prev&&META.next?" &nbsp;·&nbsp; ":""}${META.next?`<a href="${META.next}">Next: ${META.nextTitle||"tomorrow's lesson"} →</a>`:"<span class='muted'>The next lesson is coming soon.</span>"}</p></div>`}
+function markDone(){const d=store("jl-done")||[];if(!d.includes(LESSON))d.push(LESSON);store("jl-done",d);$("bdone").textContent="✅ Lesson complete";
+ $("donec").textContent=`${d.length} lesson${d.length===1?"":"s"} marked complete · this one is done ✅`}
+function vocab(){if(!V.length){$("vocab").remove();return}
+ $("vocab").innerHTML='<h2>Extra vocabulary</h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][3]||V[${k}][0])"><b>${v[0]}</b> <span class="r">${v[1]}</span><small>${v[2]}</small></div>`).join("")}
+document.title=TITLE;
+$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>`+progress()+(typeof CHECKPOINT!=="undefined"&&CHECKPOINT?`<div class="card"><p class="note" style="margin:0">${CHECKPOINT}</p></div>`:"")+warm()+(META.review?quiz()+speakback():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
+vocab();showBest();
+</script>
+<script src="../nav.js"></script>
+</body></html>

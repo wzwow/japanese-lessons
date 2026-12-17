@@ -53,6 +53,7 @@ const NAV = [
   { title: "Lesson 48: Which floor is it on? — finding your way in a building", href: "lessons/lesson-48.html" },
   { title: "Lesson 49: Week 7 review — where things are", href: "lessons/lesson-49.html" },
   { title: "Lesson 50: Please say that once more — the て-form and 〜てください", href: "lessons/lesson-50.html" },
+  { title: "Lesson 51: Could you please send the materials? — softer requests with 〜てくださいませんか", href: "lessons/lesson-51.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
