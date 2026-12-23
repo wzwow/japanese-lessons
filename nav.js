@@ -57,6 +57,7 @@ const NAV = [
   { title: "Lesson 52: Please share the link — files, sharing & mastering て-form endings", href: "lessons/lesson-52.html" },
   { title: "Lesson 53: Shall I share my screen? — meeting requests & offering help with 〜ましょうか", href: "lessons/lesson-53.html" },
   { title: "Lesson 54: Could you fix this part for me? — asking favors with 〜てもらえますか / 〜ていただけますか", href: "lessons/lesson-54.html" },
+  { title: "Lesson 55: Please don't change this color — saying “please don't” with 〜ないでください", href: "lessons/lesson-55.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
