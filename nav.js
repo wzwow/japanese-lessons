@@ -60,6 +60,7 @@ const NAV = [
   { title: "Lesson 55: Please don't change this color — saying “please don't” with 〜ないでください", href: "lessons/lesson-55.html" },
   { title: "Lesson 56: Week 8 review — te-form & polite requests", href: "lessons/lesson-56.html" },
   { title: "Lesson 57: I'm working on the revisions now — ongoing actions with 〜ています", href: "lessons/lesson-57.html" },
+  { title: "Lesson 58: I work at a design company — states and jobs with 〜ています", href: "lessons/lesson-58.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
