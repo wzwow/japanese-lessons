@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 60: About half of it is done — project status with もう / まだ</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f6f4ef;color:#222;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.45}
+h1{font-size:26px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}h2.sh{font-size:20px;margin:30px 0 4px}p.shd{color:#666;margin:0 0 12px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
+.jp{font-size:28px;font-weight:600}.ro{color:#b5452b;font-style:italic;margin:4px 0}.en{font-size:17px;margin-bottom:12px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.part{background:#f1ede4;border-radius:10px;padding:8px 10px;text-align:center;cursor:pointer}
+.part b{display:block;font-size:18px}.part small{color:#666}
+.note{font-size:14px;color:#555;border-left:3px solid #e0c9a6;padding-left:10px;margin:10px 0}
+button{border:0;border-radius:999px;padding:10px 16px;margin:6px 6px 0 0;font-size:15px;cursor:pointer;background:#222;color:#fff}
+button.alt{background:#e9e4da;color:#222}button.sm{padding:6px 12px;font-size:14px}button:disabled{opacity:.55;cursor:default}
+.res{margin-top:10px;font-size:15px;min-height:20px}.ok{color:#2a7a3a}.bad{color:#b5452b}
+/* progress */
+.pips{display:flex;gap:6px;margin-bottom:10px}.pips i{flex:1;font-style:normal;text-align:center;font-size:12px;padding:5px 0;border-radius:999px;background:#f1ede4;color:#777}
+.pips i.on{background:#222;color:#fff}.pips i.done{background:#e0c9a6;color:#222}
+.bar{height:10px;background:#f1ede4;border-radius:999px;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:#b5452b;border-radius:999px}
+.muted{color:#777;font-size:13px}
+/* warm-up */
+.wu{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #eee}.wu:last-child{border-bottom:0}
+.wu .q{font-size:17px}.wu .a{display:none;margin-top:4px}.wu.open .a{display:block}.wu .a b{font-size:21px}
+.rate button{background:#f1ede4;color:#222;padding:6px 10px;font-size:18px}.rate button.sel{background:#e0c9a6;outline:2px solid #b5452b}
+/* grammar */
+.pat{background:#222;color:#fff;border-radius:12px;padding:14px 16px;font-size:22px;font-weight:600;text-align:center;margin-bottom:12px}
+.ex{background:#f1ede4;border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}.ex b{font-size:19px}.ex .ro{margin:2px 0}
+.mis{font-size:14px;background:#fbeee9;border-radius:10px;padding:10px 12px;margin-top:12px}
+/* dialogue */
+.dl{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.dl:last-child{border-bottom:0}
+.who{flex:0 0 58px;font-size:12px;font-weight:700;text-transform:uppercase;color:#777;padding-top:6px}.dl.you .who{color:#b5452b}
+.dl .tx{flex:1}.dl .tx b{font-size:19px}.dl .ro,.dl .den{font-size:14px}.dl .den{color:#555}
+.dl.playing{background:#fbf6ec;border-radius:10px}
+body.noro .dl .ro{display:none}body.noen .dl .den{display:none}
+.hid{display:none}.dl .yp{color:#777;font-style:italic}
+/* quiz */
+.qq{padding:12px 0;border-bottom:1px solid #eee}.qq:last-child{border-bottom:0}.qq .qp{font-size:17px;margin-bottom:6px}
+.ch button{background:#f1ede4;color:#222}.ch button.right{background:#2a7a3a;color:#fff}.ch button.wrong{background:#b5452b;color:#fff}
+.tiles button{background:#f1ede4;color:#222;font-size:18px}.ans{min-height:34px;font-size:20px;border-bottom:2px dashed #e0c9a6;margin:8px 0;padding:4px 0}
+.score{font-size:18px;font-weight:600;margin-top:10px}
+/* vocab */
+.vocab h2{font-size:17px;margin:0 0 10px}.vi{background:#f1ede4;border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:pointer}
+.vi:active{background:#e0c9a6}.vi b{font-size:19px}.vi .r{color:#b5452b;font-style:italic;font-size:13px}.vi small{display:block;color:#666;font-size:13px}
+@media(min-width:1200px){body{padding-right:260px!important;max-width:1280px!important}.vocab{position:fixed;top:24px;right:20px;width:220px;max-height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;margin:0}}
+.fin{text-align:center}.fin a{color:#b5452b;font-weight:600}
+</style></head><body>
+<div id="page"></div>
+<aside class="card vocab" id="vocab"></aside>
+<script>
+/*DATA*/
+// ===== LESSON DATA (see lessons/_template.html and README.md) =====
+const LESSON = "lesson-62";
+const TITLE = "Lesson 62: The logo is a little off — spotting problems with 〜ています";
+const SUB = "Week 9 “Work in progress: 〜ています”: more 〜ています practice — describing the state something is in right now, so you can point out problems in a design or file.";
+const META = {stage:2, week:9, lesson:62, total:126, review:false, prev:"lesson-61.html", prevTitle:"Lesson 61: I'm waiting for your reply — habits and ongoing work with 〜ています", next:null, nextTitle:"Lesson 63"};
+const WARM = [
+  {ref:"lesson-61:p4", jp:"いつもこのソフトを使っています。", ro:"Itsumo kono sofuto o tsukatte imasu.", en:"I always use this software."},
+  {ref:"lesson-59:p3", jp:"資料はまだ届いていません。", ro:"Shiryō wa mada todoite imasen.", en:"The materials haven't arrived yet."},
+  {ref:"lesson-55:p2", jp:"このファイルを消さないでください。", ro:"Kono fairu o kesanaide kudasai.", en:"Please don't delete this file."},
+  {ref:"lesson-48:p3", jp:"お手洗いは階段の右にあります。", ro:"Otearai wa kaidan no migi ni arimasu.", en:"The restroom is to the right of the stairs."},
+];
+
+const P = [
+  {jp:"ロゴが少しずれています。", ro:"Rogo ga sukoshi zurete imasu.", en:"The logo is a little off (out of alignment).", say:"ロゴがすこしずれています。",
+   parts:[["ロゴ","rogo","logo"],["が","ga","(subject)"],["少し","sukoshi","a little","すこし"],["ずれて","zurete","shift out of place (て-form of ずれます)"],["います","imasu","(is in that state)"]],
+   note:"ずれます = to shift or slip out of place. ずれています describes how it looks right now: misaligned. Use it for anything off-position: 文字, 写真, 線 (line)."},
+  {jp:"タイトルの文字が切れています。", ro:"Taitoru no moji ga kirete imasu.", en:"The title text is cut off.", say:"タイトルのもじがきれています。",
+   parts:[["タイトル","taitoru","title"],["の","no","(of)"],["文字","moji","text, characters","もじ"],["が","ga","(subject)"],["切れて","kirete","get cut (て-form of 切れます)","きれて"],["います","imasu","(is in that state)"]],
+   note:"切れます (intransitive) = to get cut, run out. 文字が切れています = the text is cropped at the edge. Also handy: リンクが切れています (the link is broken)."},
+  {jp:"このファイルは壊れています。", ro:"Kono fairu wa kowarete imasu.", en:"This file is corrupted.", say:"このファイルわこわれています。",
+   parts:[["この","kono","this"],["ファイル","fairu","file"],["は","wa","(topic)","わ"],["壊れて","kowarete","break (て-form of 壊れます)","こわれて"],["います","imasu","(is in that state)"]],
+   note:"壊れます = to break. 壊れています = it's broken now (it broke and stays that way). Works for files, links, printers and laptops."},
+  {jp:"写真がまだ入っていません。", ro:"Shashin ga mada haitte imasen.", en:"The photo isn't in there yet.", say:"しゃしんがまだはいっていません。",
+   parts:[["写真","shashin","photo","しゃしん"],["が","ga","(subject)"],["まだ","mada","(not) yet"],["入って","haitte","go in (て-form of 入ります)","はいって"],["いません","imasen","is not (in that state)"]],
+   note:"入ります = to go in, be included. 入っています = it's in (included). With まだ (Lesson 59): not in yet. Great for checking a layout or an email attachment."},
+  {jp:"画像が少しぼやけています。", ro:"Gazō ga sukoshi boyakete imasu.", en:"The image is a little blurry.", say:"がぞうがすこしぼやけています。",
+   parts:[["画像","gazō","image","がぞう"],["が","ga","(subject)"],["少し","sukoshi","a little","すこし"],["ぼやけて","boyakete","become blurry (て-form of ぼやけます)"],["います","imasu","(is in that state)"]],
+   note:"ぼやけます = to go blurry or fuzzy. Adding 少し keeps the feedback gentle. A common follow-up: 大きい画像を送ってくださいませんか (Could you send a bigger image?)."},
+];
+const V = [
+  ["間違っています","machigatte imasu","is wrong, has a mistake","まちがっています"],
+  ["揃っています","sorotte imasu","is lined up; is all there (everything's ready)","そろっています"],
+  ["空いています","aite imasu","is free, empty (a seat, a time slot)","あいています"],
+  ["混んでいます","konde imasu","is crowded, busy","こんでいます"],
+  ["解像度","kaizōdo","resolution (image)","かいぞうど"],
+  ["画質","gashitsu","image quality","がしつ"],
+];
+const G = {pattern:"[thing] が + change verb (て-form) + います  →  the state it's in now, after a change",
+  explain:"Some verbs describe a change: ずれます (shift), 切れます (get cut), 壊れます (break), 入ります (go in). With 〜ています they don't mean “is doing” — they mean <b>the result of the change is still there</b>:<br>• 壊れます = it breaks (a moment) → 壊れています = it's broken (now).<br>• 入ります = it goes in → 入っています = it's in / included.<br>• You saw this in Lesson 60 with もうできています (it's already done).<br>• These verbs usually take <b>が</b>, not を, because nobody is doing anything to the thing — it's just in that state.<br>• Negative: 〜ていません = it isn't in that state (yet).",
+  examples:[["電気がついています。","Denki ga tsuite imasu.","The lights are on.","でんきがついています。"],["会議室のドアが閉まっています。","Kaigishitsu no doa ga shimatte imasu.","The meeting room door is closed.","かいぎしつのドアがしまっています。"],["スミスさんはもう来ています。","Sumisu-san wa mō kite imasu.","Smith-san is already here.","スミスさんわもうきています。"]],
+  mistake:"✗ ロゴがずれます → that means “the logo will shift.” ✓ ロゴがずれています (it's misaligned now). ✗ 写真を入っていません → ✓ 写真が入っていません (入ります takes が)."};
+const DTITLE = "Reviewing a draft on a video call: pointing out problems";
+const D = [
+  ["Client","すみません、ロゴが少しずれています。","Sumimasen, rogo ga sukoshi zurete imasu.","Excuse me, the logo is a little off.","すみません、ロゴがすこしずれています。"],
+  ["you","あ、そうですね。すぐ修正します。","A, sō desu ne. Sugu shūsei shimasu.","Oh, you're right. I'll fix it right away.","あ、そうですね。すぐしゅうせいします。"],
+  ["Client","それから、写真がまだ入っていません。","Sorekara, shashin ga mada haitte imasen.","Also, the photo isn't in there yet.","それから、しゃしんがまだはいっていません。"],
+  ["you","写真のデータはまだ届いていません。送ってくださいませんか。","Shashin no dēta wa mada todoite imasen. Okutte kudasaimasen ka.","The photo file hasn't arrived yet. Could you please send it?","しゃしんのデータわまだとどいていません。おくってくださいませんか。"],
+  ["Client","え？昨日送りましたよ。","E? Kinō okurimashita yo.","Huh? I sent it yesterday.","え？きのうおくりましたよ。"],
+  ["you","すみません、このファイルは壊れています。もう一度送ってくださいませんか。","Sumimasen, kono fairu wa kowarete imasu. Mō ichido okutte kudasaimasen ka.","Sorry, this file is corrupted. Could you please send it once more?","すみません、このファイルわこわれています。もういちどおくってくださいませんか。"],
+];
+const Q = [
+  {type:"listen", prompt:"Listen. What does it mean?", say:"タイトルのもじがきれています。", choices:["The title text is cut off.","The title text is too big.","Please cut the title.","The title is finished."], answer:0, explain:"文字 = text, 切れています = is cut off (its current state)."},
+  {type:"choose", prompt:"The photo in the draft looks fuzzy. What do you say?", choices:["画像が少しぼやけています。","画像はもうできています。","画像を消さないでください。"], answer:0, explain:"ぼやけています = is blurry. できています means “it's done,” and 消さないでください is “please don't delete.”"},
+  {type:"choose", prompt:"Which one means “The logo is misaligned (right now)”?", choices:["ロゴがずれています。","ロゴがずれます。","ロゴはずれていません。"], answer:0, explain:"With a change verb, 〜ています = the current state. ずれます would mean it will shift, and ずれていません means it isn't misaligned."},
+  {type:"particle", prompt:"Fill in the blank: 写真 ___ まだ入っていません。", choices:["が","を","で"], answer:0, explain:"入ります describes the photo's own state, so it takes が, not を."},
+  {type:"order", prompt:"Put the words in order: “This file is corrupted.”", tiles:["この","ファイルは","壊れて","います"], answer:"このファイルは壊れています", say:"このファイルわこわれています。"},
+];
+const S = [
+  {prompt:"Politely tell a client the logo is a little off.", jp:"ロゴが少しずれています。", ro:"Rogo ga sukoshi zurete imasu.", say:"ロゴがすこしずれています。"},
+  {prompt:"Point out that the title text is cut off.", jp:"タイトルの文字が切れています。", ro:"Taitoru no moji ga kirete imasu.", say:"タイトルのもじがきれています。"},
+  {prompt:"Say the photo isn't in the layout yet.", jp:"写真がまだ入っていません。", ro:"Shashin ga mada haitte imasen.", say:"しゃしんがまだはいっていません。"},
+];
+/*END DATA*/
+// ---------- engine (shared by every lesson; edit data above, not below) ----------
+const $=id=>document.getElementById(id);
+const A=f=>f.includes(":")?`audio/${f.split(":")[0]}/${f.split(":")[1]}.mp3`:`audio/${LESSON}/${f}.mp3`;
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let cur,seq=0;
+function stopAll(){seq++;if(cur){cur.pause();cur=null}speechSynthesis.cancel();document.querySelectorAll(".playing").forEach(e=>e.classList.remove("playing"))}
+function speak(t,r=.85,done){const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=r;if(done)u.onend=done;speechSynthesis.speak(u)}
+function play(f,t,r=.9,done,keep){if(!keep)stopAll();if(cur){cur.pause()}speechSynthesis.cancel();
+ const a=new Audio(A(f));cur=a;let fb=false;const fall=()=>{if(!fb){fb=true;speak(t,r,done)}};
+ a.onended=()=>{if(!fb&&done)done()};a.onerror=fall;a.play().catch(fall)}
+const norm=s=>s.replace(/[？?、。！!\s.,A-Za-z〜ー]/g,"");
+function score(heard,target){const t=norm(target);let m=0;for(const c of norm(heard))if(t.includes(c))m++;return t.length?Math.round(100*Math.min(m,t.length)/t.length):0}
+function mic(target,el,after){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){el.textContent="Speech recognition isn't supported in this browser. Try Chrome.";return}
+ stopAll();const r=new R();r.lang="ja-JP";el.textContent="Listening...";
+ r.onresult=e=>{const h=e.results[0][0].transcript,s=score(h,target);
+  el.innerHTML=`I heard: <b>${h}</b><br>`+(s>=70?`<span class="ok">Nice, that's about ${s}% of it. 🎉</span>`:`<span class="bad">Close, about ${s}%. Try the slow version and go again.</span>`);if(after)after(s)};
+ r.onerror=e=>{el.textContent="Mic error: "+e.error};r.start()}
+const sayOf=(o)=>o.say||o.jp;
+// ---------- sections ----------
+function progress(){const done=store("jl-done")||[],pct=Math.round(100*META.lesson/META.total);
+ const label=META.review?`Stage ${META.stage} · Week ${META.week} review · Lesson ${META.lesson} of ${META.total}`:`Stage ${META.stage} · Week ${META.week} · Lesson ${META.lesson} of ${META.total}`;
+ return `<div class="card"><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<META.stage?"done":i===META.stage?"on":""}">Stage ${i}</i>`).join("")}</div>
+ <b>${label}</b><div class="bar"><i style="width:${pct}%"></i></div><div class="muted" id="donec">${done.length} lesson${done.length===1?"":"s"} marked complete${done.includes(LESSON)?" · this one is done ✅":""}</div></div>`}
+function warm(){if(!WARM.length)return"";const rates=store("jl-rate")||{};
+ return `<h2 class="sh">① Warm-up review</h2><p class="shd">Read the English and try to say it in Japanese, then tap <b>Show</b> to check and hear it. Rate how well you knew it.</p><div class="card">${WARM.map((w,k)=>`<div class="wu" id="wu${k}"><div><div class="q">${w.en}</div><div class="a"><b>${w.jp}</b><div class="ro">${w.ro}</div></div></div>
+ <div><button class="alt sm" onclick="wuShow(${k})">Show</button><span class="rate">${["😊","😐","😕"].map(e=>`<button class="${rates[w.ref||LESSON+":r"+k]===e?"sel":""}" onclick="wuRate(${k},'${e}',this)">${e}</button>`).join("")}</span></div></div>`).join("")}</div>`}
+function wuShow(k){const w=WARM[k];$("wu"+k).classList.add("open");play(w.ref||"r"+k,sayOf(w))}
+function wuRate(k,e,b){const r=store("jl-rate")||{};r[WARM[k].ref||LESSON+":r"+k]=e;store("jl-rate",r);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b))}
+function phrases(){if(!P.length)return"";return `<h2 class="sh">② New phrases</h2><p class="shd">Tap a word to hear it. Press ▶ to hear the whole phrase, 🐢 for slow, then 🎤 and say it back.</p>`+P.map((p,i)=>`<div class="card"><div class="jp">${i+1}. ${p.jp}</div><div class="ro">${p.ro}</div><div class="en">${p.en}</div>
+<div class="parts">${p.parts.map((x,j)=>`<div class="part" onclick="play('p${i}_w${j}',P[${i}].parts[${j}][3]||P[${i}].parts[${j}][0])"><b>${x[0]}</b>${x[1]}<br><small>${x[2]}</small></div>`).join("")}</div>
+<div class="note">${p.note}</div>
+<button onclick="play('p${i}',sayOf(P[${i}]),.9)">▶ Play</button><button class="alt" onclick="play('p${i}_slow',sayOf(P[${i}]),.5)">🐢 Slow</button><button class="alt" onclick="mic(P[${i}].jp,$('r${i}'))">🎤 Say it back</button>
+<div class="res" id="r${i}"></div></div>`).join("")}
+function grammar(){if(!G)return"";return `<h2 class="sh">③ Grammar point</h2><div class="card"><div class="pat">${G.pattern}</div><p>${G.explain}</p>
+${G.examples.map((x,k)=>`<div class="ex" onclick="play('g${k}',G.examples[${k}][3]||G.examples[${k}][0])"><b>${x[0]}</b> 🔊<div class="ro">${x[1]}</div><div>${x[2]}</div></div>`).join("")}
+${G.mistake?`<div class="mis">⚠️ <b>Common mistake:</b> ${G.mistake}</div>`:""}</div>`}
+let youMode=false;
+function dialogue(){if(!D.length)return"";return `<h2 class="sh">④ Mini dialogue</h2><p class="shd">${DTITLE||""}</p><div class="card">
+<button onclick="playAll()">▶ Play all</button><button class="alt" onclick="stopAll()">■ Stop</button><button class="alt" id="bro" onclick="document.body.classList.toggle('noro');this.textContent=document.body.classList.contains('noro')?'Show romaji':'Hide romaji'">Hide romaji</button><button class="alt" id="ben" onclick="document.body.classList.toggle('noen');this.textContent=document.body.classList.contains('noen')?'Show English':'Hide English'">Hide English</button><button class="alt" id="bym" onclick="toggleYou()">🎤 You speak mode</button>
+<div style="margin-top:10px">${D.map((d,k)=>`<div class="dl ${d[0]==="you"?"you":""}" id="dl${k}"><div class="who">${d[0]==="you"?"You":d[0]}</div><div class="tx">
+<div class="show"><b>${d[1]}</b><div class="ro">${d[2]}</div></div>${d[0]==="you"?`<div class="yp hid">Your line: say it with 🎤 <button class="alt sm" onclick="mic(D[${k}][1],$('dr${k}'))">🎤</button> <button class="alt sm" onclick="revealLine(${k})">Show</button></div>`:""}
+<div class="den">${d[3]}</div><div class="res" id="dr${k}"></div></div><button class="alt sm" onclick="playLine(${k})">▶</button></div>`).join("")}</div></div>`}
+function playLine(k,done,keep){const d=D[k];$("dl"+k).classList.add("playing");play("d"+k,d[4]||d[1],.9,()=>{$("dl"+k).classList.remove("playing");done&&done()},keep)}
+function playAll(){stopAll();const my=seq;const step=k=>{if(k>=D.length||my!==seq)return;
+ if(youMode&&D[k][0]==="you"){$("dl"+k).classList.add("playing");setTimeout(()=>{if(my===seq){$("dl"+k).classList.remove("playing");step(k+1)}},3500);return}
+ playLine(k,()=>setTimeout(()=>{if(my===seq)step(k+1)},400),true)};step(0)}
+function toggleYou(){youMode=!youMode;$("bym").textContent=youMode?"Show all lines":"🎤 You speak mode";
+ D.forEach((d,k)=>{if(d[0]!=="you")return;const l=$("dl"+k);l.querySelector(".show").classList.toggle("hid",youMode);l.querySelector(".yp").classList.toggle("hid",!youMode)})}
+function revealLine(k){$("dl"+k).querySelector(".show").classList.remove("hid")}
+let qDone={},qRight=0;const shuffled={};
+function quiz(){if(!Q.length)return"";return `<h2 class="sh">${META.review?"②":"⑤"} Quick quiz</h2><p class="shd">Instant feedback. Your best score is saved on this device.</p><div class="card">${Q.map((q,k)=>{
+ let body="";if(q.type==="order"){shuffled[k]=[...q.tiles].sort(()=>Math.random()-.5);
+  body=`<div class="ans" id="qa${k}"></div><div class="tiles" id="qt${k}">${shuffled[k].map((t,j)=>`<button onclick="tile(${k},${j},this)">${t}</button>`).join("")}</div><button class="sm" onclick="checkOrder(${k})">Check</button><button class="alt sm" onclick="resetOrder(${k})">Reset</button>`}
+ else body=(q.type==="listen"?`<button class="sm" onclick="play('q${k}',Q[${k}].say)">▶ Listen</button><br>`:"")+`<div class="ch">${q.choices.map((c,j)=>`<button onclick="answer(${k},${j},this)">${c}</button>`).join("")}</div>`;
+ return `<div class="qq"><div class="qp">${k+1}. ${q.prompt}</div>${body}<div class="res" id="qr${k}"></div></div>`}).join("")}
+ <div class="score" id="qscore">Score: 0 / ${Q.length}</div><div class="muted" id="qbest"></div></div>`}
+function qMark(k,ok){if(qDone[k])return;qDone[k]=1;if(ok)qRight++;$("qr"+k).innerHTML=ok?'<span class="ok">Correct! ✓</span>':`<span class="bad">Not quite. Answer: <b>${Q[k].type==="order"?Q[k].answer:Q[k].choices[Q[k].answer]}</b></span>`+(Q[k].explain?` · ${Q[k].explain}`:"");
+ const n=Object.keys(qDone).length;$("qscore").textContent=`Score: ${qRight} / ${Q.length}`+(n===Q.length?(qRight===Q.length?" 🎉 Perfect!":" · finished"):"");
+ if(n===Q.length){const b=store("jl-quiz")||{};b[LESSON]=Math.max(b[LESSON]||0,qRight);store("jl-quiz",b);showBest()}}
+function showBest(){const b=(store("jl-quiz")||{})[LESSON];if(b!=null&&$("qbest"))$("qbest").textContent=`Best saved score: ${b} / ${Q.length}`}
+function answer(k,j,b){if(qDone[k])return;const ok=j===Q[k].answer;b.classList.add(ok?"right":"wrong");if(!ok)b.parentNode.children[Q[k].answer].classList.add("right");if(Q[k].say&&Q[k].type!=="listen")play("q"+k,Q[k].say);qMark(k,ok)}
+function tile(k,j,b){if(qDone[k])return;b.disabled=true;$("qa"+k).textContent+=shuffled[k][j]}
+function resetOrder(k){if(qDone[k])return;$("qa"+k).textContent="";$("qt"+k).querySelectorAll("button").forEach(b=>b.disabled=false)}
+function checkOrder(k){if(qDone[k])return;const ok=norm($("qa"+k).textContent)===norm(Q[k].answer);qMark(k,ok);if(Q[k].say)play("q"+k,Q[k].say)}
+function speakback(){if(!S.length)return"";return `<h2 class="sh">${META.review?"③":"⑥"} Speak-back practice</h2><p class="shd">Read the English, answer out loud with 🎤, then reveal the target answer.</p><div class="card">${S.map((s,k)=>`<div class="qq"><div class="qp">${k+1}. ${s.prompt}</div>
+<button class="sm" onclick="mic(S[${k}].jp,$('sr${k}'),()=>sbShow(${k}))">🎤 Answer</button><button class="alt sm" onclick="sbShow(${k})">Show answer</button>
+<div class="res" id="sr${k}"></div><div class="hid" id="sa${k}"><b style="font-size:19px">${s.jp}</b> <button class="alt sm" onclick="play('s${k}',sayOf(S[${k}]))">▶</button><div class="ro">${s.ro}</div></div></div>`).join("")}</div>`}
+function sbShow(k){$("sa"+k).classList.remove("hid")}
+function finish(){const done=(store("jl-done")||[]).includes(LESSON);return `<div class="card fin"><button id="bdone" onclick="markDone()">${done?"✅ Lesson complete":"Mark lesson complete"}</button>
+<p>${META.prev?`<a href="${META.prev}">← ${META.prevTitle||"Previous lesson"}</a>`:""}${META.prev&&META.next?" &nbsp;·&nbsp; ":""}${META.next?`<a href="${META.next}">Next: ${META.nextTitle||"tomorrow's lesson"} →</a>`:"<span class='muted'>The next lesson is coming soon.</span>"}</p></div>`}
+function markDone(){const d=store("jl-done")||[];if(!d.includes(LESSON))d.push(LESSON);store("jl-done",d);$("bdone").textContent="✅ Lesson complete";
+ $("donec").textContent=`${d.length} lesson${d.length===1?"":"s"} marked complete · this one is done ✅`}
+function vocab(){if(!V.length){$("vocab").remove();return}
+ $("vocab").innerHTML='<h2>Extra vocabulary</h2>'+V.map((v,k)=>`<div class="vi" onclick="play('v${k}',V[${k}][3]||V[${k}][0])"><b>${v[0]}</b> <span class="r">${v[1]}</span><small>${v[2]}</small></div>`).join("")}
+document.title=TITLE;
+$("page").innerHTML=`<h1>${TITLE}</h1><p class="sub">${SUB}</p>`+progress()+(typeof CHECKPOINT!=="undefined"&&CHECKPOINT?`<div class="card"><p class="note" style="margin:0">${CHECKPOINT}</p></div>`:"")+warm()+(META.review?quiz()+speakback():phrases()+grammar()+dialogue()+quiz()+speakback())+finish();
+vocab();showBest();
+</script>
+<script src="../nav.js"></script>
+</body></html>

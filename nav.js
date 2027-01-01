@@ -64,6 +64,7 @@ const NAV = [
   { title: "Lesson 59: I haven't checked it yet — not yet with まだ〜ていません", href: "lessons/lesson-59.html" },
   { title: "Lesson 60: About half of it is done — project status with もう / まだ", href: "lessons/lesson-60.html" },
   { title: "Lesson 61: I'm waiting for your reply — habits and ongoing work with 〜ています", href: "lessons/lesson-61.html" },
+  { title: "Lesson 62: The logo is a little off — spotting problems with 〜ています", href: "lessons/lesson-62.html" },
 ];
 (function () {
   const base = new URL(".", document.currentScript.src); // repo root, wherever it's hosted
